@@ -1,0 +1,49 @@
+course_code,department,course_title
+CS101,Computer Science,Programming Fundamentals
+CS120,Computer Science,Discrete Mathematics
+CS150,Computer Science,Data Structures
+CS201,Computer Science,Computer Organization
+CS220,Computer Science,Database Systems
+CS240,Computer Science,Operating Systems
+CS250,Computer Science,Software Engineering
+CS301,Computer Science,Algorithm Design
+CS320,Computer Science,Computer Networks
+CS330,Computer Science,Artificial Intelligence
+CS350,Computer Science,Cybersecurity
+CS360,Computer Science,Capstone Project
+BUS101,Business,Introduction to Management
+BUS120,Business,Financial Accounting
+BUS150,Business,Microeconomics
+BUS201,Business,Marketing Principles
+BUS220,Business,Business Statistics
+BUS240,Business,Organizational Behaviour
+BUS250,Business,Entrepreneurship
+BUS301,Business,Corporate Finance
+BUS320,Business,Operations Management
+BUS330,Business,Business Law
+BUS350,Business,Project Management
+BUS360,Business,Strategic Management
+MED101,Medical Training,Anatomy and Physiology
+MED120,Medical Training,Clinical Skills
+MED150,Medical Training,Pharmacology Basics
+MED201,Medical Training,Patient Care
+MED220,Medical Training,Medical Terminology
+MED240,Medical Training,Infection Prevention
+MED250,Medical Training,First Aid
+MED301,Medical Training,Human Biology
+MED320,Medical Training,Health Assessment
+MED330,Medical Training,Community Health
+MED350,Medical Training,Emergency Care
+MED360,Medical Training,Medical Ethics
+EDU101,Teaching,Foundations of Education
+EDU120,Teaching,Learning and Development
+EDU150,Teaching,Lesson Planning
+EDU201,Teaching,Classroom Management
+EDU220,Teaching,Literacy Instruction
+EDU240,Teaching,Educational Psychology
+EDU250,Teaching,Assessment Methods
+EDU301,Teaching,Inclusive Education
+EDU320,Teaching,Teaching Practicum
+EDU330,Teaching,Curriculum Design
+EDU350,Teaching,Instructional Technology
+EDU360,Teaching,Child Development

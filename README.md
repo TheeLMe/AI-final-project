@@ -8,24 +8,32 @@ The project compares three search strategies on the same problem:
 2. **Minimum remaining values (MRV)** — choose the unassigned exam with the smallest current domain; ties go to the exam that conflicts with the most remaining exams.
 3. **MRV + forward checking** — after each assignment, remove incompatible choices from the remaining domains.
 
-The returned schedule is checked independently for completeness, student conflicts, room capacity, and double bookings. The demo reports search nodes and elapsed time. The supplied seven-exam example is deterministic and small enough to inspect during a presentation.
+The returned schedule is checked independently for completeness, student conflicts, room capacity, and double bookings.
+
+
 
 ## Run it
 
-Requires Python 3.10 or newer. There are no third-party packages to install. On Windows, install Python from [python.org](https://www.python.org/downloads/) and enable **Add python.exe to PATH** during setup. Close and reopen PowerShell afterward, then confirm that `py -3 --version` prints a version. The `python` command may open the Microsoft Store if its app-execution alias is enabled, so the Windows commands below use `py -3`. Tkinter is included with most standard Python installers; use terminal mode if your installation has no Tk support.
+Requires Python 3.10 or newer (tested on 3.13 and 3.14). There are no third-party packages to install. Tkinter is included with most Python installers; if your installation has no Tk support, use terminal mode (`--cli`).
 
-1. Clone or download this repository.
-2. Open a terminal in the repository folder.
-3. Run `py -3 timetable.py` on Windows (or `python3 timetable.py` on macOS/Linux) to open the interactive GUI.
+On Windows, the commands below use `py -3`. If you have not installed Python, get it from [python.org](https://www.python.org/downloads/) and enable **Add python.exe to PATH**, then reopen PowerShell and check that `py -3 --version` prints a version. (`python` may open the Microsoft Store.) On macOS and Linux, use `python3` instead of `py -3`.
 
-For the terminal version, run `py -3 timetable.py --cli` on Windows (or `python3 timetable.py --cli` on macOS/Linux). Choose an algorithm with `--solver backtracking`, `--solver mrv`, or `--solver forward`. Use `--exams 20 --seed 7` to create a reproducible synthetic instance, or add `--impossible` to demonstrate an unsatisfiable case. For example:
+1. Clone or download this repository and open a terminal in its folder.
+2. Check everything works: `py -3 test_timetable.py` (all 17 tests should pass).
+3. Open the GUI: `py -3 timetable.py`. Choose a solver in the drop-down and press **Solve timetable**. The table shows the room and slot for each exam, the counters show search nodes and time, and the status says whether the independent checker passed.
+4. Or use the terminal: `py -3 timetable.py --cli --solver forward` (solvers: `backtracking`, `mrv`, `forward`).
+5. Run the full comparison: `py -3 evaluate.py` (takes a few minutes, results saved to `results.csv`).
+
+**More demo options** (all work with or without `--cli`)
 
 ```text
-py -3 timetable.py --cli --solver forward --exams 20 --seed 7
+py -3 timetable.py --cli --solver forward --exams 20 --seed 7 --slots 10
 py -3 timetable.py --cli --solver mrv --impossible
+py -3 timetable.py --csv data/university_students.csv --slots 30 --rooms 16,32,70
+py -3 timetable.py --cli --time-limit 5
 ```
 
-The GUI and terminal mode share the same solver and built-in example. In the GUI, use the strategy dropdown and **Solve timetable** button. The table shows the room and time assigned to each exam; the status reports whether the independent checker passed.
+`--exams` and `--seed` make a reproducible generated problem, `--impossible` makes one with no valid timetable, `--csv` loads the synthetic student data, `--slots` and `--rooms` (room capacities, comma separated) set the slots and rooms, and `--time-limit` stops any search after that many seconds. A search that hits the limit is reported as stopped, never as "no timetable exists".
 
 ## Synthetic university dataset
 
@@ -79,11 +87,13 @@ The median is calculated over completed runs in each group, including solved and
 
 ## Contributions
 
-The proposal assigns Melissa Knight (500000537) the CSP model, checker, instance generator, plain backtracking, and problem/method sections. It assigns Jaheim Dazzell (500002050) MRV, forward checking, evaluation, CLI/GUI, and evaluation/limitations sections. Both members are responsible for reviewing the work and preparing the README and report. Update this section to reflect actual contributions before submission.
+The proposal assigns Melissa Knight (500000537) the CSP model, checker, instance generator, plain backtracking, and problem/method sections. It assigns Jaheim Dazzell (500002050) MRV, forward checking, evaluation, CLI/GUI, and evaluation/limitations sections. Both members are responsible for reviewing the work and preparing the README and report.
 
 ## AI-use statement
 
 OpenAI Codex was used as a coding assistant to draft parts of the solver, GUI, and documentation in this repository. The project team reviews, understands, and can verify all submitted code.
+
+Melissa Knight used ChatGPT to identify and fix bugs found in the CSP and backtracking implementation, improve grammatical accuracy, review programming logic, identify inconsistencies, and suggest appropriate corrections.
 
 ## Project materials
 

@@ -83,7 +83,7 @@ The proposal assigns Melissa Knight (500000537) the CSP model, checker, instance
 
 ## AI-use statement
 
-OpenAI Codex was used as a coding assistant to draft parts of the solver, GUI, and documentation in this repository. The project team must review, understand, and verify all submitted code and update this statement with who used the tool and how before submission. The CSP algorithms are implemented in this repository; no hosted AI service or pretrained model is part of the timetable solver. Python standard-library modules are used; no external source code has been copied into the project.
+OpenAI Codex was used as a coding assistant to draft parts of the solver, GUI, and documentation in this repository. The project team reviews, understands, and can verify all submitted code.
 
 ## Project materials
 

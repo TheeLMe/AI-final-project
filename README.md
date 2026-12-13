@@ -48,9 +48,27 @@ The CSV loader treats each distinct course code as an exam and derives its enrol
 
 ## Evaluation
 
-For each strategy, record whether a schedule was found, search nodes expanded, and elapsed time on at least three instances. Include varied instance sizes, repeat generated instances over several seeds, and include a deliberately unsatisfiable case. The `--exams` and `--seed` options make those runs reproducible. The deliberately unsatisfiable instance contains more mutually conflicting exams than available time slots.
+Run the reproducible evaluation with:
 
-Search-node counts are the number of candidate assignments considered. Times are machine-dependent and should be interpreted alongside the node counts. The solver currently has no built-in 60-second timeout or batch chart generator; for larger comparisons, run each CLI command under an external timeout and record its output. Do not describe unrun cases as measured results.
+```text
+py -3 evaluate.py --time-limit 10 --output results.csv
+```
+
+This runs all three solvers on 23 cases (69 solver runs): the sample instance, the 48-course CSV dataset with 48 and 23 slots, random instances with 18, 24, and 30 exams over five seeds, tighter 24-exam/eight-slot instances over three seeds, and two deliberately unsolvable cliques. The command prints a grouped summary and writes each run's outcome, node count, and elapsed seconds to `results.csv`. A timeout means the limit was reached before the solver established that a solution exists or that the instance is unsolvable.
+
+The following results were measured once with a 10-second limit per run. Median node counts exclude timed-out runs; the outcomes show how many cases each solver solved, proved unsolvable, or timed out.
+
+| Case group | Fixed-order backtracking | MRV | MRV + forward checking |
+|---|---:|---:|---:|
+| Seven-exam sample (1 case) | 1 solved; 39 nodes | 1 solved; 39 nodes | 1 solved; 7 nodes |
+| CSV dataset, 48 and 23 slots (2 cases) | 2 solved; 1,071 nodes | 2 solved; 1,152 nodes | 2 solved; 48 nodes |
+| 18 exams, 10 slots (5 seeds) | 5 solved; 177 nodes | 5 solved; 192 nodes | 5 solved; 18 nodes |
+| 24 exams, 10 slots (5 seeds) | 5 solved; 267 nodes | 5 solved; 270 nodes | 5 solved; 24 nodes |
+| 30 exams, 10 slots (5 seeds) | 2 solved, 3 timeouts; 241,305 nodes | 4 solved, 1 timeout; 412 nodes | 4 solved, 1 timeout; 30 nodes |
+| 24 exams, 8 slots (3 seeds) | 3 timeouts; no completed-run median | 1 solved, 2 timeouts; 270 nodes | 1 solved, 2 timeouts; 24 nodes |
+| Unsolvable cliques (2 cases) | 2 proved unsolvable; 17,295 nodes | 2 proved unsolvable; 17,295 nodes | 2 proved unsolvable; 1,468 nodes |
+
+The median is calculated over completed runs in each group, including solved and proved-unsolvable outcomes; timed-out runs are excluded. In the 24-exam/eight-slot group, the MRV and forward-checking medians each come from one completed run. Results and elapsed times depend on the computer used, so rerun the command to produce measurements for another machine.
 
 ## Constraints and scope
 
@@ -69,4 +87,4 @@ OpenAI Codex was used as a coding assistant to draft parts of the solver, GUI, a
 
 ## Project materials
 
-The proposal and course brief describe the project requirements and intended evaluation. The proposal's target is to compare all three strategies across increasing instance sizes, report repeated-seed measurements and include at least one unsatisfiable case. Results should be measured and added to the final report after running the experiments.
+The proposal and course brief describe the project requirements and intended evaluation. The evaluation script compares all three strategies across increasing instance sizes, repeats generated cases over multiple seeds, and includes unsolvable instances. The table above reports one measured run; use the generated `results.csv` when preparing or updating the technical report.

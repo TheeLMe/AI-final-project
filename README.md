@@ -19,7 +19,7 @@ Requires Python 3.10 or newer (tested on 3.13 and 3.14). There are no third-part
 On Windows, the commands below use `py -3`. If you have not installed Python, get it from [python.org](https://www.python.org/downloads/) and enable **Add python.exe to PATH**, then reopen PowerShell and check that `py -3 --version` prints a version. (`python` may open the Microsoft Store.) On macOS and Linux, use `python3` instead of `py -3`.
 
 1. Clone or download this repository and open a terminal in its folder.
-2. Check everything works: `py -3 test_timetable.py` (all 17 tests should pass).
+2. Check everything works: `py -3 Slotify_tests.py` (all 17 tests should pass).
 3. Open the GUI: `py -3 timetable.py`. Choose a solver in the drop-down and press **Solve timetable**. The table shows the room and slot for each exam, the counters show search nodes and time, and the status says whether the independent checker passed.
 4. Or use the terminal: `py -3 timetable.py --cli --solver forward` (solvers: `backtracking`, `mrv`, `forward`).
 5. Run the full comparison: `py -3 evaluate.py` (takes a few minutes, results saved to `results.csv`).

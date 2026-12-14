@@ -91,7 +91,7 @@ The proposal assigns Melissa Knight (500000537) the CSP model, checker, instance
 
 ## AI-use statement
 
-OpenAI Codex was used as a coding assistant to draft parts of the solver, GUI, and documentation in this repository. The project team reviews, understands, and can verify all submitted code.
+Jaheim Dazzell used AI as a coding assistant to draft parts of the solver, GUI, and documentation in this repository. It also create the "university_students.csv" and "course_catalog.csv"
 
 Melissa Knight used ChatGPT to identify and fix bugs found in the CSP and backtracking implementation, improve grammatical accuracy, review programming logic, identify inconsistencies, and suggest appropriate corrections.
 

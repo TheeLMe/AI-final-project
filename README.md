@@ -10,7 +10,8 @@ The project compares three search strategies on the same problem:
 
 The returned schedule is checked independently for completeness, student conflicts, room capacity, and double bookings.
 
-
+## Demo Video 
+Dropbox Link: https://www.dropbox.com/scl/fi/xhjm3o0v60ecl5kaop6f7/Slot-Machines-Slotify-Demo_MK_JD.mp4?rlkey=rm3cha98l7k8e9s7mpixc5bo8&st=ncspnstf&dl=0
 
 ## Run it
 
